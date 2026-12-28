@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SKYCAST | Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <a href="#" class="brand">
+                <span class="brand-icon">S</span>
+                <span>SKYCAST</span>
+            </a>
+
+            <div class="header-label">
+                LIVE WEATHER DASHBOARD
+            </div>
+
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <section class="welcome-section">
+
+                <div>
+                    <p class="eyebrow">WEATHER AT A GLANCE</p>
+
+                    <h1>Know your sky.</h1>
+
+                    <p class="welcome-description">
+                        Get accurate weather updates for any city,
+                        all in one place.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- Search Section -->
+            <section class="search-section">
+
+                <form id="weather-form" class="search-form">
+
+                    <div class="search-input-wrapper">
+
+                        <span class="search-icon">⌕</span>
+
+                        <input
+                            type="text"
+                            id="city-input"
+                            placeholder="Search for a city..."
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" id="search-button">
+                        Search
+                    </button>
+
+                </form>
+
+                <p id="error-message" class="error-message" role="alert"></p>
+
+            </section>
+
+
+            <!-- Weather Display -->
+            <section id="weather-container" class="weather-container">
+
+                <div class="weather-main-card">
+
+                    <div class="weather-location">
+
+                        <div>
+                            <p class="card-label">CURRENT LOCATION</p>
+
+                            <h2 id="city-name">Search for a city</h2>
+
+                            <p id="weather-date">
+                                Enter a city to view its weather.
+                            </p>
+                        </div>
+
+                        <div class="weather-icon" id="weather-icon">
+                            ☀
+                        </div>
+
+                    </div>
+
+
+                    <div class="temperature-section">
+
+                        <div class="temperature">
+                            <span id="temperature">--</span>
+                            <span class="degree-symbol">°C</span>
+                        </div>
+
+                        <p id="weather-description">
+                            Waiting for weather data
+                        </p>
+
+                    </div>
+
+
+                    <div class="weather-divider"></div>
+
+
+                    <div class="weather-details">
+
+                        <div class="detail-item">
+
+                            <span class="detail-icon">◉</span>
+
+                            <div>
+                                <p>Feels Like</p>
+                                <h3 id="feels-like">--°C</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-icon">≋</span>
+
+                            <div>
+                                <p>Humidity</p>
+                                <h3 id="humidity">--%</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-icon">↗</span>
+
+                            <div>
+                                <p>Wind Speed</p>
+                                <h3 id="wind-speed">-- km/h</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-icon">⌁</span>
+
+                            <div>
+                                <p>Wind Direction</p>
+                                <h3 id="wind-direction">--</h3>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Additional Information -->
+                <div class="information-card">
+
+                    <div class="information-heading">
+                        <div>
+                            <p class="card-label">WEATHER CONDITIONS</p>
+                            <h2>Today's Overview</h2>
+                        </div>
+                    </div>
+
+                    <div class="overview-grid">
+
+                        <div class="overview-item">
+                            <p>Maximum Temperature</p>
+                            <h3 id="max-temperature">--°C</h3>
+                        </div>
+
+                        <div class="overview-item">
+                            <p>Minimum Temperature</p>
+                            <h3 id="min-temperature">--°C</h3>
+                        </div>
+
+                        <div class="overview-item">
+                            <p>Precipitation</p>
+                            <h3 id="precipitation">-- mm</h3>
+                        </div>
+
+                        <div class="overview-item">
+                            <p>Cloud Cover</p>
+                            <h3 id="cloud-cover">--%</h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Initial State -->
+            <section id="empty-state" class="empty-state">
+
+                <div class="empty-icon">☁</div>
+
+                <h2>Your weather starts here.</h2>
+
+                <p>
+                    Search for a city to see its current weather
+                    and daily conditions.
+                </p>
+
+            </section>
+
+
+            <!-- Loading Indicator -->
+            <div id="loading-indicator" class="loading-indicator" hidden>
+                <span class="loader"></span>
+                <p>Fetching weather information...</p>
+            </div>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>SKYCAST — Weather, clearly presented.</p>
+
+            <p>Weather information powered by Open-Meteo.</p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
